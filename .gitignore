@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# 사용자별 강아지 스프라이트는 APPDATA 에 저장되므로 assets/ 는 비어있음

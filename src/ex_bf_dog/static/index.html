@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>전남친의 강아지</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">desktop pet sprite sheet</p>
+          <h1>전남친의 강아지</h1>
+        </div>
+        <div class="model-pill" id="modelPill">gpt-image-2</div>
+      </header>
+
+      <section class="workspace">
+        <form class="controls" id="generatorForm">
+          <div class="key-strip">
+            <label class="field">
+              <span>OpenAI API key</span>
+              <input
+                id="apiKey"
+                name="apiKey"
+                type="password"
+                autocomplete="off"
+                placeholder="OPENAI_API_KEY"
+              />
+            </label>
+            <label class="remember">
+              <input id="rememberKey" type="checkbox" />
+              <span>저장</span>
+            </label>
+          </div>
+
+          <div class="slots" id="slots">
+            <label class="slot" data-index="0">
+              <input type="file" accept="image/png,image/jpeg,image/webp" />
+              <span class="thumb"></span>
+              <span class="slot-title">사진 1</span>
+              <span class="slot-meta">auto 500px · 3MB↓</span>
+            </label>
+            <label class="slot" data-index="1">
+              <input type="file" accept="image/png,image/jpeg,image/webp" />
+              <span class="thumb"></span>
+              <span class="slot-title">사진 2</span>
+              <span class="slot-meta">auto 500px · 3MB↓</span>
+            </label>
+            <label class="slot" data-index="2">
+              <input type="file" accept="image/png,image/jpeg,image/webp" />
+              <span class="thumb"></span>
+              <span class="slot-title">사진 3</span>
+              <span class="slot-meta">auto 500px · 3MB↓</span>
+            </label>
+          </div>
+
+          <label class="field notes-field">
+            <span>기억 메모</span>
+            <textarea
+              id="notes"
+              maxlength="500"
+              rows="5"
+              placeholder="품종, 표정, 움직임 힌트"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="button" class="secondary" id="clearButton">비우기</button>
+            <button type="submit" class="primary" id="generateButton" disabled>
+              8행동 만들기
+            </button>
+          </div>
+          <p class="status" id="statusLine"></p>
+        </form>
+
+        <section class="result" aria-label="생성 결과">
+          <div class="preview">
+            <img id="resultImage" alt="바탕화면 펫 스프라이트 시트" hidden />
+            <div class="empty-preview" id="emptyPreview">
+              <span>아직 시트가 없어</span>
+            </div>
+          </div>
+          <div class="result-footer">
+            <a class="download" id="downloadLink" download="ex-bf-dog-sprite-sheet.png" hidden>
+              PNG 저장
+            </a>
+            <span id="savedPath"></span>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
